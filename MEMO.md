@@ -33,24 +33,51 @@ u[b][z]jlreqg-v
 `*` は実際のフォントに割り当てられる。
 
 ### otf の VF
+
+pTeX 横組
 ```
 [brsg]nml(minl|minr|minb|gothr|gothb|gotheb|mgothr)-h
   0=h(minl|minr|minb|gothr|gothb|gotheb|mgothr)-h *
+```
 
+pTeX 縦組
+```
 [brsg]nml(minl|minr|minb|gothr|gothb|gotheb|mgothr)-v
   0=h(minl|minr|minb|gothr|gothb|gotheb|mgothr)-v *
   1=cidj(ml|mr|mb|gr|gb|ge|mgr)1-v
   2=cidj(ml|mr|mb|gr|gb|ge|mgr)2-v
+```
+* `，`、`．`→`、`、`。`
+  - 全角カンマ、ピリオドを句読点に変換
+* `‘`、`’`→CID+12173(quotesharptop)、CID+12174(quotesharpbot)
+  - シングルクォーテーションをシングルミニュート？に変換
+* `“`、`”`→CID+7956(quotedblsharptop)、CID+7957(quotedblsharpbot)
+  - ダブルクォーテーションをダブルミニュートに変換
 
+upTeX 横組
+```
 up[brsg]nml(minl|minr|minb|gothr|gothb|gotheb|mgothr)-h
   0=uph(minl|minr|minb|gothr|gothb|gotheb|mgothr)-h *
   1=cidj(ml|mr|mb|gr|gb|ge|mgr)0-h
+  1=cidj(ml|mr|mb|gr|gb|ge|mgr)0-h
+```
+* `‘`、`’`、`“`、`”`→CID+670、CID+671、CID+672、CID+673
+  * シングルクォーテーション、ダブルクォーテーションを全角幅に割当
+    * UniJIS-UTF16-H はプロポーショナル幅に割当
 
+upTeX 縦組
+```
 up[brsg]nml(minl|minr|minb|gothr|gothb|gotheb|mgothr)-v
   0=uph(minl|minr|minb|gothr|gothb|gotheb|mgothr)-v *
   1=cidj(ml|mr|mb|gr|gb|ge|mgr)1-v
   2=cidj(ml|mr|mb|gr|gb|ge|mgr)2-v
 ```
+* `‘`、`’`→CID+12173(quotesharptop)、CID+12174(quotesharpbot)
+  - シングルクォーテーションをシングルミニュート？に変換
+* `“`、`”`→CID+7956(quotedblsharptop)、CID+7957(quotedblsharpbot)
+  - ダブルクォーテーションをダブルミニュートに変換
+* `，`、`．`→`、`、`。`
+  - 全角カンマ、ピリオドを句読点に変換
 
 ### otf の VF（`expert` オプション）
 ```
